@@ -14,7 +14,7 @@ tags: ecommerce, google-sheets, magento, google-apps-script, magesheet
 
 120 API calls or 46. That is the difference between two buttons on the same Google Sheet of 40 products, over three pushes to Magento. One button sends every row each time. The other sends only the rows whose SKU, name, price or quantity differ from what the store last accepted. Both ended with the same 40 products and the same prices in the store.
 
-![](https://cdn.hashnode.com/uploads/covers/69f77ba076c1469ba4cc3db6/04da5e98-4907-4219-bd0c-a50e593bb5ad.gif align="center")
+![](https://cdn.hashnode.com/uploads/covers/69f77ba076c1469ba4cc3db6/96dd9a10-fb76-4040-a7d2-6acb8f356c72.gif align="center")
 
 The catalog is invented and the store is a mock, so read the numbers as a count of requests and not as a benchmark of Magento. The count is still the part that decides whether a sheet of a few thousand products fits inside one Apps Script run, and it comes with a trade that is easy to miss: the two buttons treat an edit made in the Magento admin in opposite ways.
 
@@ -280,7 +280,7 @@ The example is 40 invented products and an invented week:
 | Rows marked OK at the end | 40 | 40 |
 | The name changed in the Magento admin | overwritten at push 2 | still in the store after push 3 |
 
-![](https://cdn.hashnode.com/uploads/covers/69f77ba076c1469ba4cc3db6/f42d6273-7db7-4a4d-90c7-f62060fc97ed.png align="center")
+![](https://cdn.hashnode.com/uploads/covers/69f77ba076c1469ba4cc3db6/6a446812-bda0-41c7-9a1b-25ed2969fae5.png align="center")
 
 Push 1 costs the same either way. From then on the changed-rows button pays for edits and the other pays for rows. Six calls in push 2 are the five price edits plus the row that was refused in push 1, which came back by itself because it never got a print.
 
